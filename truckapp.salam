@@ -489,9 +489,10 @@ page:
     box:
         layout = "column"
         align = "center"
-        justify = "center"
+        justify = "start"
         width = "fill"
-        min height = 100vh
+        height = 100vh
+        overflow y = "auto"
         background = linear(165, "#0b1220", "#13233f", "#0b1220")
         color = "#e2e8f0"
 
