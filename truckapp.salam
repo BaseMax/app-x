@@ -1,0 +1,1112 @@
+// lang: en
+import str
+
+struct Load:
+    pub id: str = ""
+    pub cargo: str = ""
+    pub origin: str = ""
+    pub dest: str = ""
+    pub weight: str = ""
+    pub price: str = ""
+    pub when: str = ""
+end
+
+func loads(): Vector<Load>:
+    mut v := Vector {} as Vector<Load>
+    v.Push(Load { id = "1", cargo = "سیمان فله", origin = "اصفهان", dest = "تهران", weight = "۲۵ تن", price = "۱۸٬۰۰۰٬۰۰۰ تومان", when = "امروز" })
+    v.Push(Load { id = "2", cargo = "سنگ آهن", origin = "بندرعباس", dest = "کرمان", weight = "۳۰ تن", price = "۲۴٬۵۰۰٬۰۰۰ تومان", when = "فردا" })
+    v.Push(Load { id = "3", cargo = "میوه و تره‌بار", origin = "شیراز", dest = "تهران", weight = "۲۰ تن", price = "۲۲٬۰۰۰٬۰۰۰ تومان", when = "امروز" })
+    v.Push(Load { id = "4", cargo = "لوازم خانگی", origin = "تهران", dest = "تبریز", weight = "۱۸ تن", price = "۱۹٬۵۰۰٬۰۰۰ تومان", when = "امشب" })
+    v.Push(Load { id = "5", cargo = "گندم", origin = "اهواز", dest = "مشهد", weight = "۲۸ تن", price = "۳۵٬۰۰۰٬۰۰۰ تومان", when = "فردا" })
+    v.Push(Load { id = "6", cargo = "مصالح ساختمانی", origin = "کرج", dest = "رشت", weight = "۲۲ تن", price = "۱۴٬۰۰۰٬۰۰۰ تومان", when = "امروز" })
+    ret v
+end
+
+func provinces(): Vector<str>:
+    mut v := Vector {} as Vector<str>
+    v.Push("تهران")
+    v.Push("البرز")
+    v.Push("اصفهان")
+    v.Push("فارس")
+    v.Push("خراسان رضوی")
+    v.Push("آذربایجان شرقی")
+    v.Push("آذربایجان غربی")
+    v.Push("خوزستان")
+    v.Push("مازندران")
+    v.Push("گیلان")
+    v.Push("کرمان")
+    v.Push("سیستان و بلوچستان")
+    v.Push("کرمانشاه")
+    v.Push("قم")
+    v.Push("یزد")
+    v.Push("هرمزگان")
+    v.Push("اردبیل")
+    v.Push("زنجان")
+    v.Push("قزوین")
+    v.Push("همدان")
+    v.Push("مرکزی")
+    v.Push("گلستان")
+    v.Push("کردستان")
+    v.Push("لرستان")
+    v.Push("بوشهر")
+    v.Push("ایلام")
+    v.Push("چهارمحال و بختیاری")
+    v.Push("کهگیلویه و بویراحمد")
+    v.Push("سمنان")
+    ret v
+end
+
+func cities_of(province: str): Vector<str>:
+    mut v := Vector {} as Vector<str>
+    if province == "تهران":
+        v.Push("تهران")
+        v.Push("ورامین")
+        v.Push("شهریار")
+        v.Push("اسلامشهر")
+        v.Push("پاکدشت")
+    else province == "البرز":
+        v.Push("کرج")
+        v.Push("فردیس")
+        v.Push("نظرآباد")
+        v.Push("هشتگرد")
+    else province == "اصفهان":
+        v.Push("اصفهان")
+        v.Push("کاشان")
+        v.Push("نجف‌آباد")
+        v.Push("خمینی‌شهر")
+        v.Push("شهرضا")
+    else province == "فارس":
+        v.Push("شیراز")
+        v.Push("مرودشت")
+        v.Push("جهرم")
+        v.Push("کازرون")
+        v.Push("فسا")
+    else province == "خراسان رضوی":
+        v.Push("مشهد")
+        v.Push("نیشابور")
+        v.Push("سبزوار")
+        v.Push("تربت‌حیدریه")
+        v.Push("قوچان")
+    else province == "آذربایجان شرقی":
+        v.Push("تبریز")
+        v.Push("مراغه")
+        v.Push("مرند")
+        v.Push("میانه")
+        v.Push("بناب")
+    else province == "آذربایجان غربی":
+        v.Push("ارومیه")
+        v.Push("خوی")
+        v.Push("بوکان")
+        v.Push("مهاباد")
+        v.Push("سلماس")
+    else province == "خوزستان":
+        v.Push("اهواز")
+        v.Push("آبادان")
+        v.Push("خرمشهر")
+        v.Push("دزفول")
+        v.Push("بندر ماهشهر")
+    else province == "مازندران":
+        v.Push("ساری")
+        v.Push("بابل")
+        v.Push("آمل")
+        v.Push("قائم‌شهر")
+        v.Push("نوشهر")
+    else province == "گیلان":
+        v.Push("رشت")
+        v.Push("بندر انزلی")
+        v.Push("لاهیجان")
+        v.Push("آستارا")
+        v.Push("تالش")
+    else province == "کرمان":
+        v.Push("کرمان")
+        v.Push("سیرجان")
+        v.Push("رفسنجان")
+        v.Push("بم")
+        v.Push("جیرفت")
+    else province == "سیستان و بلوچستان":
+        v.Push("زاهدان")
+        v.Push("زابل")
+        v.Push("ایرانشهر")
+        v.Push("چابهار")
+        v.Push("سراوان")
+    else province == "کرمانشاه":
+        v.Push("کرمانشاه")
+        v.Push("اسلام‌آباد غرب")
+        v.Push("هرسین")
+        v.Push("کنگاور")
+        v.Push("پاوه")
+    else province == "قم":
+        v.Push("قم")
+    else province == "یزد":
+        v.Push("یزد")
+        v.Push("میبد")
+        v.Push("اردکان")
+        v.Push("بافق")
+    else province == "هرمزگان":
+        v.Push("بندرعباس")
+        v.Push("قشم")
+        v.Push("میناب")
+        v.Push("بندرلنگه")
+        v.Push("کیش")
+    else province == "اردبیل":
+        v.Push("اردبیل")
+        v.Push("پارس‌آباد")
+        v.Push("مشگین‌شهر")
+        v.Push("خلخال")
+    else province == "زنجان":
+        v.Push("زنجان")
+        v.Push("ابهر")
+        v.Push("خرمدره")
+        v.Push("قیدار")
+    else province == "قزوین":
+        v.Push("قزوین")
+        v.Push("تاکستان")
+        v.Push("آبیک")
+        v.Push("بوئین‌زهرا")
+    else province == "همدان":
+        v.Push("همدان")
+        v.Push("ملایر")
+        v.Push("نهاوند")
+        v.Push("تویسرکان")
+    else province == "مرکزی":
+        v.Push("اراک")
+        v.Push("ساوه")
+        v.Push("خمین")
+        v.Push("محلات")
+    else province == "گلستان":
+        v.Push("گرگان")
+        v.Push("گنبد کاووس")
+        v.Push("علی‌آباد")
+        v.Push("بندر ترکمن")
+    else province == "کردستان":
+        v.Push("سنندج")
+        v.Push("سقز")
+        v.Push("مریوان")
+        v.Push("بانه")
+    else province == "لرستان":
+        v.Push("خرم‌آباد")
+        v.Push("بروجرد")
+        v.Push("دورود")
+        v.Push("الیگودرز")
+    else province == "بوشهر":
+        v.Push("بوشهر")
+        v.Push("برازجان")
+        v.Push("گناوه")
+        v.Push("کنگان")
+    else province == "ایلام":
+        v.Push("ایلام")
+        v.Push("دهلران")
+        v.Push("آبدانان")
+        v.Push("مهران")
+    else province == "چهارمحال و بختیاری":
+        v.Push("شهرکرد")
+        v.Push("بروجن")
+        v.Push("فارسان")
+        v.Push("سامان")
+    else province == "کهگیلویه و بویراحمد":
+        v.Push("یاسوج")
+        v.Push("دوگنبدان")
+        v.Push("دهدشت")
+        v.Push("لیکک")
+    else province == "سمنان":
+        v.Push("سمنان")
+        v.Push("شاهرود")
+        v.Push("دامغان")
+        v.Push("گرمسار")
+    end
+    ret v
+end
+
+func truck_types(): Vector<str>:
+    mut v := Vector {} as Vector<str>
+    v.Push("تریلی کشنده")
+    v.Push("تریلی کفی")
+    v.Push("تریلی چادری")
+    v.Push("تریلی یخچالی")
+    v.Push("کامیون ده‌چرخ")
+    v.Push("کامیونت")
+    ret v
+end
+
+func exp_years(): Vector<str>:
+    mut v := Vector {} as Vector<str>
+    v.Push("کمتر از ۱ سال")
+    v.Push("۱ تا ۳ سال")
+    v.Push("۳ تا ۵ سال")
+    v.Push("۵ تا ۱۰ سال")
+    v.Push("بیش از ۱۰ سال")
+    ret v
+end
+
+func valid_phone(p: str): bool:
+    ret p.Len() == 11 and str.StartsWith(p, "09")
+end
+
+component FieldText(caption: str, hint: str, kind: str, value: str, on_input: func (str)):
+    box:
+        layout = "column"
+        gap = 6
+        width = "fill"
+        span:
+            content = caption
+            color = "#cbd5e1"
+            font size = 13
+            font weight = "semibold"
+        end
+        input:
+            type = kind
+            placeholder = hint
+            value = value
+            layout = "column"
+            width = "fill"
+            padding = 13, 14
+            radius = 14
+            background = "#0b1526"
+            border = 1, "solid", "#26364f"
+            color = "#ffffff"
+            font size = 15
+            input = (v: str): on_input(v) end
+        end
+    end
+end
+
+component ChoiceChip(label: str, active: bool, on_pick: func (str)):
+    button:
+        content = label
+        padding = 9, 14
+        radius = 999
+        border = 1, "solid", "#2c3d59"
+        background = active ? "#f59e0b" : "#0b1526"
+        color = active ? "#0b1220" : "#cbd5e1"
+        font size = 13
+        font weight = "semibold"
+        active background = active ? "#d97706" : "#1b2a44"
+        click = (): on_pick(label) end
+    end
+end
+
+component FieldDate(caption: str, value: str, on_pick: func (str)):
+    box:
+        layout = "column"
+        gap = 6
+        width = "fill"
+        span:
+            content = caption
+            color = "#cbd5e1"
+            font size = 13
+            font weight = "semibold"
+        end
+        input:
+            type = "date"
+            value = value
+            width = "fill"
+            padding = 13, 14
+            radius = 14
+            background = "#0b1526"
+            border = 1, "solid", "#26364f"
+            color = "#ffffff"
+            font size = 15
+            change = (v: str): on_pick(v) end
+        end
+    end
+end
+
+component InfoRow(caption: str, value: str):
+    box:
+        layout = "row"
+        justify = "between"
+        align = "center"
+        gap = 10
+        width = "fill"
+        padding = 12, 14
+        radius = 12
+        background = "#0b1526"
+        span:
+            content = caption
+            color = "#94a3b8"
+            font size = 13
+        end
+        span:
+            content = value
+            color = "#e2e8f0"
+            font size = 14
+            font weight = "semibold"
+        end
+    end
+end
+
+component LoadCard(cargo: str, origin: str, dest: str, weight: str, price: str, when: str):
+    taken := false
+    box:
+        layout = "column"
+        gap = 14
+        width = "fill"
+        padding = 18
+        radius = 20
+        background = taken ? "#0f2a1f" : "#14213a"
+        border = 1, "solid", "#243352"
+        shadow = 0, 10, 24, "#00000055"
+        box:
+            layout = "row"
+            justify = "between"
+            align = "center"
+            gap = 10
+            width = "fill"
+            box:
+                layout = "row"
+                align = "center"
+                gap = 10
+                span:
+                    content = "🚛"
+                    font size = 26
+                end
+                box:
+                    layout = "column"
+                    gap = 2
+                    heading:
+                        size = 3
+                        margin = 0
+                        content = cargo
+                        color = "#ffffff"
+                        font size = 18
+                        font weight = "bold"
+                    end
+                    span:
+                        content = origin + " ← " + dest
+                        color = "#94a3b8"
+                        font size = 13
+                    end
+                end
+            end
+            box:
+                padding = 4, 10
+                radius = 999
+                background = "#f59e0b26"
+                span:
+                    content = when
+                    color = "#fbbf24"
+                    font size = 12
+                    font weight = "semibold"
+                end
+            end
+        end
+        box:
+            layout = "row"
+            gap = 10
+            width = "fill"
+            box:
+                layout = "column"
+                gap = 2
+                grow = 1
+                padding = 10, 12
+                radius = 12
+                background = "#0b1526"
+                span:
+                    content = "وزن بار"
+                    color = "#64748b"
+                    font size = 11
+                end
+                span:
+                    content = weight
+                    color = "#e2e8f0"
+                    font size = 14
+                    font weight = "semibold"
+                end
+            end
+            box:
+                layout = "column"
+                gap = 2
+                grow = 1
+                padding = 10, 12
+                radius = 12
+                background = "#0b1526"
+                span:
+                    content = "کرایه"
+                    color = "#64748b"
+                    font size = 11
+                end
+                span:
+                    content = price
+                    color = "#e2e8f0"
+                    font size = 14
+                    font weight = "semibold"
+                end
+            end
+        end
+        button:
+            content = taken ? "پذیرفته شد ✓" : "قبول بار"
+            width = "fill"
+            height = 48
+            radius = 14
+            border = 0
+            background = taken ? "#16a34a" : "#f97316"
+            color = "#ffffff"
+            font size = 15
+            font weight = "bold"
+            active background = taken ? "#15803d" : "#ea580c"
+            click = (): taken = not taken end
+        end
+    end
+end
+
+page:
+    lang = "fa"
+    dir = "rtl"
+    title = "باربران | جابه‌جایی بار"
+
+    screen := "login"
+    tab := "loads"
+
+    login_phone := ""
+    login_pass := ""
+    login_error := ""
+
+    reg_name := ""
+    reg_phone := ""
+    reg_pass := ""
+    reg_province := ""
+    reg_city := ""
+    reg_birth := ""
+    reg_exp := ""
+    reg_truck := ""
+    reg_model := ""
+    reg_capacity := ""
+    reg_plate := ""
+    reg_error := ""
+    registered := false
+
+    user_name := ""
+    user_phone := ""
+    user_province := ""
+    user_city := ""
+    user_birth := ""
+    user_exp := ""
+    user_truck := ""
+    user_model := ""
+    user_capacity := ""
+    user_plate := ""
+
+    box:
+        layout = "column"
+        align = "center"
+        justify = "center"
+        width = "fill"
+        min height = 100vh
+        background = linear(165, "#0b1220", "#13233f", "#0b1220")
+        color = "#e2e8f0"
+
+        if screen == "login":
+            box:
+                layout = "column"
+                align = "center"
+                gap = 14
+                width = "fill"
+                max width = 460
+                margin = 24, "auto"
+                padding = 28, 24
+                radius = 28
+                background = "#111c30e6"
+                border = 1, "solid", "#ffffff1a"
+                shadow = 0, 24, 48, "#00000080"
+                span:
+                    content = "🚛"
+                    font size = 56
+                end
+                heading:
+                    size = 1
+                    margin = 0
+                    content = "باربران"
+                    color = "#ffffff"
+                    font size = 32
+                    font weight = "bold"
+                end
+                span:
+                    content = "سامانه هوشمند حمل بار با تریلی"
+                    color = "#94a3b8"
+                    font size = 14
+                end
+                box: end
+                FieldText:
+                    caption = "شماره موبایل"
+                    hint = "09123456789"
+                    kind = "tel"
+                    value = login_phone
+                    on_input = (v: str): login_phone = v end
+                end
+                FieldText:
+                    caption = "رمز عبور"
+                    hint = "رمز عبور خود را وارد کنید"
+                    kind = "password"
+                    value = login_pass
+                    on_input = (v: str): login_pass = v end
+                end
+                if login_error != "":
+                    paragraph:
+                        content = login_error
+                        color = "#fca5a5"
+                        font size = 13
+                        width = "fill"
+                        text align = "center"
+                        padding = 10, 12
+                        radius = 12
+                        background = "#7f1d1d55"
+                        border = 1, "solid", "#ef444455"
+                    end
+                end
+                button:
+                    content = "ورود"
+                    width = "fill"
+                    height = 52
+                    radius = 16
+                    border = 0
+                    background = linear(90, "#f59e0b", "#f97316")
+                    color = "#ffffff"
+                    font size = 17
+                    font weight = "bold"
+                    active background = "#ea580c"
+                    click = ():
+                        if not registered:
+                            login_error = "هنوز حساب ندارید؛ ابتدا ثبت‌نام کنید"
+                        else login_phone != reg_phone:
+                            login_error = "این شماره موبایل ثبت نشده است"
+                        else login_pass != reg_pass:
+                            login_error = "رمز عبور اشتباه است"
+                        else:
+                            login_error = ""
+                            screen = "home"
+                            tab = "loads"
+                        end
+                    end
+                end
+                box:
+                    layout = "row"
+                    justify = "center"
+                    align = "center"
+                    gap = 4
+                    span:
+                        content = "حساب ندارید؟"
+                        color = "#94a3b8"
+                        font size = 14
+                    end
+                    button:
+                        content = "ثبت‌نام کنید"
+                        padding = 6, 6
+                        radius = 8
+                        border = 0
+                        background = "#00000000"
+                        color = "#fbbf24"
+                        font size = 14
+                        font weight = "bold"
+                        click = ():
+                            screen = "signup"
+                            login_error = ""
+                            reg_error = ""
+                        end
+                    end
+                end
+            end
+
+        else screen == "signup":
+            box:
+                layout = "column"
+                align = "center"
+                gap = 14
+                width = "fill"
+                max width = 500
+                margin = 20, "auto"
+                padding = 26, 22
+                radius = 28
+                background = "#111c30e6"
+                border = 1, "solid", "#ffffff1a"
+                shadow = 0, 24, 48, "#00000080"
+                heading:
+                    size = 1
+                    margin = 0
+                    content = "ثبت‌نام راننده"
+                    color = "#ffffff"
+                    font size = 26
+                    font weight = "bold"
+                end
+                span:
+                    content = "اطلاعات خود و ماشین‌تان را کامل کنید"
+                    color = "#94a3b8"
+                    font size = 13
+                end
+                FieldText:
+                    caption = "نام و نام خانوادگی"
+                    hint = "مثلاً علی رضایی"
+                    kind = "text"
+                    value = reg_name
+                    on_input = (v: str): reg_name = v end
+                end
+                FieldText:
+                    caption = "شماره موبایل"
+                    hint = "09123456789"
+                    kind = "tel"
+                    value = reg_phone
+                    on_input = (v: str): reg_phone = v end
+                end
+                FieldText:
+                    caption = "رمز عبور"
+                    hint = "حداقل ۴ کاراکتر"
+                    kind = "password"
+                    value = reg_pass
+                    on_input = (v: str): reg_pass = v end
+                end
+                box:
+                    layout = "column"
+                    gap = 6
+                    width = "fill"
+                    span:
+                        content = "استان"
+                        color = "#cbd5e1"
+                        font size = 13
+                        font weight = "semibold"
+                    end
+                    box:
+                        layout = "row"
+                        wrap = true
+                        gap = 8
+                        width = "fill"
+                        each _, p in provinces():
+                            ChoiceChip:
+                                key = p
+                                label = p
+                                active = reg_province == p
+                                on_pick = (v: str):
+                                    reg_province = v
+                                    reg_city = ""
+                                end
+                            end
+                        end
+                    end
+                end
+                box:
+                    layout = "column"
+                    gap = 6
+                    width = "fill"
+                    span:
+                        content = "شهر"
+                        color = "#cbd5e1"
+                        font size = 13
+                        font weight = "semibold"
+                    end
+                    if reg_province == "":
+                        span:
+                            content = "ابتدا استان را انتخاب کنید"
+                            color = "#64748b"
+                            font size = 13
+                        end
+                    else:
+                        box:
+                            layout = "row"
+                            wrap = true
+                            gap = 8
+                            width = "fill"
+                            each _, c in cities_of(reg_province):
+                                ChoiceChip:
+                                    key = c
+                                    label = c
+                                    active = reg_city == c
+                                    on_pick = (v: str): reg_city = v end
+                                end
+                            end
+                        end
+                    end
+                end
+                FieldDate:
+                    caption = "تاریخ تولد"
+                    value = reg_birth
+                    on_pick = (v: str): reg_birth = v end
+                end
+                box:
+                    layout = "column"
+                    gap = 6
+                    width = "fill"
+                    span:
+                        content = "سابقه رانندگی"
+                        color = "#cbd5e1"
+                        font size = 13
+                        font weight = "semibold"
+                    end
+                    box:
+                        layout = "row"
+                        wrap = true
+                        gap = 8
+                        width = "fill"
+                        each _, e in exp_years():
+                            ChoiceChip:
+                                key = e
+                                label = e
+                                active = reg_exp == e
+                                on_pick = (v: str): reg_exp = v end
+                            end
+                        end
+                    end
+                end
+                box:
+                    layout = "column"
+                    gap = 6
+                    width = "fill"
+                    span:
+                        content = "نوع ماشین"
+                        color = "#cbd5e1"
+                        font size = 13
+                        font weight = "semibold"
+                    end
+                    box:
+                        layout = "row"
+                        wrap = true
+                        gap = 8
+                        width = "fill"
+                        each _, t in truck_types():
+                            ChoiceChip:
+                                key = t
+                                label = t
+                                active = reg_truck == t
+                                on_pick = (v: str): reg_truck = v end
+                            end
+                        end
+                    end
+                end
+                FieldText:
+                    caption = "مشخصات ماشین — مدل"
+                    hint = "مثلاً ولوو FH 500 مدل ۹۹"
+                    kind = "text"
+                    value = reg_model
+                    on_input = (v: str): reg_model = v end
+                end
+                FieldText:
+                    caption = "ظرفیت بار (تن)"
+                    hint = "مثلاً ۲۵ تن"
+                    kind = "text"
+                    value = reg_capacity
+                    on_input = (v: str): reg_capacity = v end
+                end
+                FieldText:
+                    caption = "شماره پلاک"
+                    hint = "مثلاً ۱۲ ع ۳۴۵ ایران ۱۱"
+                    kind = "text"
+                    value = reg_plate
+                    on_input = (v: str): reg_plate = v end
+                end
+                if reg_error != "":
+                    paragraph:
+                        content = reg_error
+                        color = "#fca5a5"
+                        font size = 13
+                        width = "fill"
+                        text align = "center"
+                        padding = 10, 12
+                        radius = 12
+                        background = "#7f1d1d55"
+                        border = 1, "solid", "#ef444455"
+                    end
+                end
+                button:
+                    content = "ثبت‌نام و ورود"
+                    width = "fill"
+                    height = 52
+                    radius = 16
+                    border = 0
+                    background = linear(90, "#f59e0b", "#f97316")
+                    color = "#ffffff"
+                    font size = 17
+                    font weight = "bold"
+                    active background = "#ea580c"
+                    click = ():
+                        if reg_name.Trim().Len() == 0:
+                            reg_error = "نام و نام خانوادگی را وارد کنید"
+                        else not valid_phone(reg_phone):
+                            reg_error = "شماره موبایل باید ۱۱ رقم و با 09 شروع شود"
+                        else reg_pass.Len() < 4:
+                            reg_error = "رمز عبور باید حداقل ۴ کاراکتر باشد"
+                        else reg_province == "":
+                            reg_error = "استان را انتخاب کنید"
+                        else reg_city == "":
+                            reg_error = "شهر را انتخاب کنید"
+                        else reg_birth == "":
+                            reg_error = "تاریخ تولد را انتخاب کنید"
+                        else reg_exp == "":
+                            reg_error = "سابقه رانندگی را انتخاب کنید"
+                        else reg_truck == "":
+                            reg_error = "نوع ماشین را انتخاب کنید"
+                        else reg_model.Trim().Len() == 0:
+                            reg_error = "مدل ماشین را وارد کنید"
+                        else reg_capacity.Trim().Len() == 0:
+                            reg_error = "ظرفیت بار را وارد کنید"
+                        else reg_plate.Trim().Len() == 0:
+                            reg_error = "شماره پلاک را وارد کنید"
+                        else:
+                            user_name = reg_name
+                            user_phone = reg_phone
+                            user_province = reg_province
+                            user_city = reg_city
+                            user_birth = reg_birth
+                            user_exp = reg_exp
+                            user_truck = reg_truck
+                            user_model = reg_model
+                            user_capacity = reg_capacity
+                            user_plate = reg_plate
+                            registered = true
+                            reg_error = ""
+                            login_phone = reg_phone
+                            screen = "home"
+                            tab = "loads"
+                        end
+                    end
+                end
+                box:
+                    layout = "row"
+                    justify = "center"
+                    align = "center"
+                    gap = 4
+                    span:
+                        content = "قبلاً ثبت‌نام کرده‌اید؟"
+                        color = "#94a3b8"
+                        font size = 14
+                    end
+                    button:
+                        content = "وارد شوید"
+                        padding = 6, 6
+                        radius = 8
+                        border = 0
+                        background = "#00000000"
+                        color = "#fbbf24"
+                        font size = 14
+                        font weight = "bold"
+                        click = ():
+                            screen = "login"
+                            reg_error = ""
+                        end
+                    end
+                end
+            end
+
+        else:
+            box:
+                layout = "column"
+                align = "center"
+                gap = 14
+                width = "fill"
+                max width = 560
+                margin = 0, "auto"
+                padding = 18, 16, 32, 16
+
+                box:
+                    layout = "row"
+                    align = "center"
+                    justify = "between"
+                    gap = 12
+                    width = "fill"
+                    box:
+                        layout = "column"
+                        gap = 2
+                        span:
+                            content = "خوش آمدید 👋"
+                            color = "#94a3b8"
+                            font size = 13
+                        end
+                        heading:
+                            size = 2
+                            margin = 0
+                            content = user_name
+                            color = "#ffffff"
+                            font size = 22
+                            font weight = "bold"
+                        end
+                    end
+                    box:
+                        layout = "column"
+                        align = "end"
+                        padding = 8, 12
+                        radius = 14
+                        background = "#f59e0b1f"
+                        border = 1, "solid", "#f59e0b55"
+                        span:
+                            content = "🚛 " + user_truck
+                            color = "#fbbf24"
+                            font size = 13
+                            font weight = "bold"
+                        end
+                        span:
+                            content = user_province + " • " + user_city
+                            color = "#94a3b8"
+                            font size = 11
+                        end
+                    end
+                end
+
+                box:
+                    layout = "row"
+                    gap = 6
+                    width = "fill"
+                    padding = 6
+                    radius = 18
+                    background = "#0b1526"
+                    border = 1, "solid", "#1b2a44"
+                    button:
+                        content = "بارهای در دسترس"
+                        grow = 1
+                        height = 44
+                        radius = 13
+                        border = 0
+                        background = tab == "loads" ? "#f59e0b" : "#00000000"
+                        color = tab == "loads" ? "#0b1220" : "#94a3b8"
+                        font size = 14
+                        font weight = "bold"
+                        click = (): tab = "loads" end
+                    end
+                    button:
+                        content = "پروفایل من"
+                        grow = 1
+                        height = 44
+                        radius = 13
+                        border = 0
+                        background = tab == "profile" ? "#f59e0b" : "#00000000"
+                        color = tab == "profile" ? "#0b1220" : "#94a3b8"
+                        font size = 14
+                        font weight = "bold"
+                        click = (): tab = "profile" end
+                    end
+                end
+
+                if tab == "loads":
+                    box:
+                        layout = "row"
+                        justify = "between"
+                        align = "center"
+                        width = "fill"
+                        padding = 4, 4
+                        heading:
+                            size = 3
+                            margin = 0
+                            content = "بارهای در دسترس"
+                            color = "#ffffff"
+                            font size = 17
+                            font weight = "bold"
+                        end
+                        span:
+                            content = "۶ بار جدید"
+                            color = "#34d399"
+                            font size = 13
+                            font weight = "semibold"
+                        end
+                    end
+                    each _, ld in loads():
+                        LoadCard:
+                            key = ld.id
+                            cargo = ld.cargo
+                            origin = ld.origin
+                            dest = ld.dest
+                            weight = ld.weight
+                            price = ld.price
+                            when = ld.when
+                        end
+                    end
+
+                else:
+                    box:
+                        layout = "column"
+                        gap = 10
+                        width = "fill"
+                        padding = 20, 18
+                        radius = 22
+                        background = "#14213a"
+                        border = 1, "solid", "#243352"
+                        box:
+                            layout = "row"
+                            align = "center"
+                            gap = 12
+                            width = "fill"
+                            box:
+                                width = 56
+                                height = 56
+                                radius = 28
+                                layout = "column"
+                                align = "center"
+                                justify = "center"
+                                background = linear(135, "#f59e0b", "#f97316")
+                                span:
+                                    content = "🧑‍✈️"
+                                    font size = 24
+                                end
+                            end
+                            box:
+                                layout = "column"
+                                gap = 2
+                                heading:
+                                    size = 3
+                                    margin = 0
+                                    content = user_name
+                                    color = "#ffffff"
+                                    font size = 18
+                                    font weight = "bold"
+                                end
+                                span:
+                                    content = "راننده " + user_truck
+                                    color = "#94a3b8"
+                                    font size = 13
+                                end
+                            end
+                        end
+                        InfoRow:
+                            caption = "شماره موبایل"
+                            value = user_phone
+                        end
+                        InfoRow:
+                            caption = "استان"
+                            value = user_province
+                        end
+                        InfoRow:
+                            caption = "شهر"
+                            value = user_city
+                        end
+                        InfoRow:
+                            caption = "تاریخ تولد"
+                            value = user_birth
+                        end
+                        InfoRow:
+                            caption = "سابقه رانندگی"
+                            value = user_exp
+                        end
+                        InfoRow:
+                            caption = "نوع ماشین"
+                            value = user_truck
+                        end
+                        InfoRow:
+                            caption = "مدل ماشین"
+                            value = user_model
+                        end
+                        InfoRow:
+                            caption = "ظرفیت بار"
+                            value = user_capacity
+                        end
+                        InfoRow:
+                            caption = "شماره پلاک"
+                            value = user_plate
+                        end
+                    end
+                    button:
+                        content = "خروج از حساب"
+                        width = "fill"
+                        height = 50
+                        radius = 16
+                        border = 0
+                        background = "#7f1d1d"
+                        color = "#fecaca"
+                        font size = 15
+                        font weight = "bold"
+                        active background = "#991b1b"
+                        click = ():
+                            login_pass = ""
+                            login_error = ""
+                            tab = "loads"
+                            screen = "login"
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
